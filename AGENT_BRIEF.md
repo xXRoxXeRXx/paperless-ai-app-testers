@@ -78,11 +78,13 @@ Web (the site in the phone's browser)
 - malik: Archive Chat: the suggested prompts, a typed question, Stop answer while it is
   arriving, Regenerate, Copy answer, Copy question, Share answer (cancel the share sheet),
   the Sources (Show source, Open document), Jump to latest, New chat, Past chats, delete ONE
-  chat and Undo it. Chat filters if offered.
+  chat and Undo it. Chat filters if offered. As your last action: Delete all chats.
 - grace: Settings and the navigation menu: Appearance (System / Light / Dark, every accent
   colour, then back to System), Connection info (Instance, version, role, Libraries), About
   (version, licence, source code, Report an issue: cancel before anything is sent), App logs
-  (filter, Copy logs; do not Share or Clear them). Readability of every screen.
+  (filter, Copy logs, Clear logs; do not Share them). Metadata: create a tag, a correspondent
+  and a document type named "Test grace", edit name and colour, then delete them again.
+  Readability of every screen.
 - lucia: Documents list: grid and list view, every sort order, Filters (tags, correspondent,
   document type, created and added date ranges), several filters at once, removing filter chips,
   a filter that matches nothing, scrolling far down (does loading more work?), pull to refresh.
@@ -90,26 +92,33 @@ Web (the site in the phone's browser)
 - kenji: Document detail: preview, Previous / Next page, Search in document (matches, next,
   previous, clear, close), Details (correspondent, type, tags, custom fields, processing status,
   Document text, Show more / less, Copy text), tapping a tag (Show Documents with this tag).
+  Edit details of one Document (title, tags, correspondent, type, date: change, save, reopen
+  and check, then change back). Notes: add a note, then delete it.
   Leave the app (home button) and come back in the middle of each; slow network behaviour.
 - clara: Calendar: Upcoming and Past, every kind of entry (appointment, payment, deadline,
   expiry), Today / Tomorrow labels, opening the Document of an entry and coming back,
   Reminders (the switch and "Remind me": turn them on, allow or deny the notification
   permission, change the lead days, then turn them off again). Overview Upcoming vs. Calendar:
-  do they agree?
+  do they agree? Share links of one Document: create links with different "Valid for" values
+  and both file versions (Archived PDF, Original file), Copy link, look at downloads and
+  expiry, then Revoke every link you created (also a test of Revoke).
 - jonas: Document Chat (Ask about this document, every suggested prompt), then odd inputs in
-  every text field you meet (search, chat, filters): emoji, 500 characters, only spaces,
+  every text field you meet (search, chat, filters, Edit details, Notes, a new tag named
+  "Test jonas ..." that you delete again): emoji, 500 characters, only spaces,
   umlauts and ß, right-to-left text, pasted line breaks. iPad: rotate if possible.
 - noah: Accounts: the Accounts screen, the active Account, Add account up to the first step
   of the Connect flow, then Back without adding one. Calendar to Document on a big phone with
-  large text. Download and Open in another app of one Document (cancel any system dialog).
+  large text. Download and Open in another app of one Document. Uploads: choose a file or
+  photo the simulator offers, title it "Test noah", upload it, follow it in Uploads and find it
+  in Documents. As your last action: Sign out, then sign in again once.
 - sven: Connect flow with the largest text size: every button reachable and readable, the
-  keyboard never hides the next step. Then Settings: the app lock switch (look only, see Out
-  of scope), every Settings row, and Print of one Document up to the system print dialog
-  (cancel it there).
-- yuki: Everything once, quickly, in the English fallback: navigation menu, Uploads screen
-  (open it, look, leave without choosing files), Trash (open, look at the entries, select one,
-  cancel the selection), Metadata (tags, correspondents, document types lists), Share of one
-  Document (cancel the share sheet). Check dates, numbers and plurals.
+  keyboard never hides the next step. Then Settings: every Settings row, the Reminders and the
+  app lock switch (tap it; if the system asks for a PIN or biometrics, cancel), and Print of one
+  Document up to the system print dialog (cancel it there).
+- yuki: Everything once, quickly, in the English fallback: navigation menu, Uploads screen,
+  Metadata lists. Delete one Document (take one from the END of the Documents list, not one of
+  the newest), find it in the Trash, Restore it, delete it again, then Delete forever in the
+  Trash. Select several Trash entries and cancel. Check dates, numbers and plurals.
 
 ## Feature map (what the app can do)
 - Overview: greeting, counters, Upcoming dates, Recent documents, Recent chats, search.
@@ -128,14 +137,22 @@ Web (the site in the phone's browser)
   name, touch targets under 48 dp / 44 pt), look at those controls on the screenshot. Report
   each kind once, with the screens where you saw it: minor, unless it stops a task.
 
-## Out of scope (do not do: the test Instance holds real data)
-- Deleting, restoring or purging Documents; Delete all chats; emptying the Trash.
-- Editing a Document (title, tags, correspondent, type, dates, notes) or any metadata.
-- Uploading or scanning Documents, or choosing files in the Uploads screen.
+## Rules for changing data
+The test Instance holds test data that can be reset: you may create, change and delete things.
+Your focus area says what to try first; after it, try any other change the app offers.
+- Ten testers share the Instance at the same time: do not delete or edit Documents another
+  focus area works on (the newest ones, the first Calendar entries), and name everything you
+  create "Test <persona>".
+- After a change, check it: reopen the screen, and say in the report if it did not stick.
+
+## Never (out of scope)
+- Sending anything out of the app: never send a Document, answer, link, log or screenshot
+  to another app, person or website. Open a share sheet, mail, print or browser dialog to see
+  it, then cancel it. Never use Report an issue beyond opening it. Never write the URL of a
+  Share Link into report.md or findings.json.
 - Changing anything in the server's settings.
 - Turning on the app lock with a PIN or biometrics (it can lock you out of the app).
-- Sending anything outside the app: cancel every share sheet, mail or print dialog.
-- Signing out or removing the Account: leave it signed in.
+- Signing out or removing the Account, except noah's last action.
 
 ## Final report
 Write both files with the Write tool (writing through the shell is blocked).
