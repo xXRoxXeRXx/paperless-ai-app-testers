@@ -69,6 +69,7 @@ Web (the site in the phone's browser)
 3. Documents: the list, scrolling, search, opening one Document, its details
    and preview. Chat (Paperless-AI): ask a question about the Documents and
    judge whether the answer and its sources are understandable.
+   Calendar: the upcoming dates and the Document each one comes from.
 4. Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
    large text sizes, dark mode contrast. Untranslated or mixed-language labels.
 5. Error and empty states: a wrong URL in the Connect flow (try `https://example.invalid`
