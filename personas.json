@@ -1,5 +1,14 @@
 [
   {
+    "id": "lukas",
+    "platform": "android",
+    "profile": "Office worker, 38, runs Paperless-AI at home for his paperwork, knows his server, not a developer. Reads labels, gets annoyed by jargon and dead ends.",
+    "goal": "Connect the app to his Paperless-AI Instance, find a Document and read it, then ask the chat a question about his documents.",
+    "locale": "de-DE",
+    "geo": [52.52, 13.405],
+    "device": {"name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "light"}
+  },
+  {
     "id": "anna",
     "platform": "android",
     "profile": "Retired teacher, 68, low patience with jargon, uses large text.",

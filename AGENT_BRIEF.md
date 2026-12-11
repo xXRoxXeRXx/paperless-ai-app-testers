@@ -7,6 +7,27 @@ PLATFORM=web, a phone's browser where the site is already open.
 Goal: find bugs, crashes and confusing moments, and report them precisely and
 verifiably. Play the persona honestly (patience, skills, goal), but stay a tester.
 
+## The app
+An unofficial mobile client for Paperless-AI and Paperless-ngx, self-hosted
+document management servers. The user connects the app to their own server
+(an "Instance"), then browses, searches and reads their Documents, and on
+Paperless-AI asks a chat questions about them. The app speaks English and German:
+it follows the phone's language.
+
+## Test Instance (use exactly these, never anything else)
+- Instance type: Paperless-AI
+- Instance URL: {{TEST_INSTANCE_URL}}
+- Username: {{TEST_USERNAME}}
+- Password: {{TEST_PASSWORD}}
+
+This is a throwaway test server with test data. Sign in with these values only.
+If sign-in fails with them, that is a finding: report the exact message, then
+retry once after checking for typos (screenshot of the filled form first). Do not
+guess other passwords or usernames, and do not try more than 3 sign-ins in total:
+the server may lock the account.
+Never write the password or the URL into report.md or findings.json: say
+"the test password" and "the test Instance" instead.
+
 ## Tools (only these)
 Android
 - See the screen: `python3 scripts/android/screen.py results/<persona> <NN>` (NN = 01, 02...).
@@ -41,15 +62,26 @@ Web (the site in the phone's browser)
   crashes twice, or after 4 different attempts on the same blocked step.
 - Write everything under `results/<persona>/`. Nothing else.
 
-## What to check (adapt to your app)
-1. First launch and onboarding until the main screen.
+## What to check
+1. First launch and the Connect flow (Instance type, Instance URL, sign-in) until
+   the main screen. Is every step clear to someone who is not a developer?
 2. The persona's goal (personas.json, `goal`).
-3. Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
-   large text sizes, dark mode contrast.
-4. Error and empty states: no network answer, empty lists, wrong input.
+3. Documents: the list, scrolling, search, opening one Document, its details
+   and preview. Chat (Paperless-AI): ask a question about the Documents and
+   judge whether the answer and its sources are understandable.
+4. Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
+   large text sizes, dark mode contrast. Untranslated or mixed-language labels.
+5. Error and empty states: a wrong URL in the Connect flow (try `https://example.invalid`
+   once BEFORE the real sign-in), empty search results, wrong input.
 5. Accessibility: when `screen.py` ends with an `accessibility check` line (controls with no
    name, touch targets under 48 dp / 44 pt), look at those controls on the screenshot. Report
    each kind once, with the screens where you saw it: minor, unless it stops a task.
+
+## Out of scope (do not do)
+- Deleting Documents, emptying the trash, or changing anything in the server's settings.
+- Uploading or scanning Documents (the camera of the emulator shows nothing useful).
+- Turning on the app lock with a PIN or biometrics (it can lock you out of the app).
+- Signing out at the end: leave the Account signed in.
 
 ## Final report
 Write both files with the Write tool (writing through the shell is blocked).
