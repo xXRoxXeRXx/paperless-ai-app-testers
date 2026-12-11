@@ -322,6 +322,17 @@ jobs:
           sudo iptables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
           sudo ip6tables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
 
+      # The brief keeps {{TEST_*}} placeholders (public repo): fill them from secrets on the runner only.
+      - name: Test Instance into the brief
+        env:
+          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
+          TEST_INSTANCE_TYPE: ${{ secrets.TEST_INSTANCE_TYPE }}
+          TEST_INSTANCE_URL: ${{ secrets.TEST_INSTANCE_URL }}
+          TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
+          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+          TEST_API_TOKEN: ${{ secrets.TEST_API_TOKEN }}
+        run: python3 scripts/fill_brief.py "$BRIEF"
+
       - name: Emulator + agent
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -451,6 +462,17 @@ jobs:
           BUG_REPORT: ${{ inputs.bug_report }}
           GH_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}
         run: bash scripts/bug_report.sh
+
+      # The brief keeps {{TEST_*}} placeholders (public repo): fill them from secrets on the runner only.
+      - name: Test Instance into the brief
+        env:
+          BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
+          TEST_INSTANCE_TYPE: ${{ secrets.TEST_INSTANCE_TYPE }}
+          TEST_INSTANCE_URL: ${{ secrets.TEST_INSTANCE_URL }}
+          TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
+          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+          TEST_API_TOKEN: ${{ secrets.TEST_API_TOKEN }}
+        run: python3 scripts/fill_brief.py "$BRIEF"
 
       - name: Agent
         env:
