@@ -58,31 +58,84 @@ Web (the site in the phone's browser)
   all lower case, a longer password, scroll, go back, another button) until you get through.
 - Before you report that a setting does nothing, leave the screen it changes (back to the
   main screen), open that screen again and look. Many apps read settings only when a screen opens.
-- Budget: about 30 actions, then write the report. Use it: stop earlier only if the app
-  crashes twice, or after 4 different attempts on the same blocked step.
+- Budget: about 60 actions, then write the report. Use it all: stop earlier only if the app
+  crashes twice, or after 4 different attempts on the same blocked step. Do not spend more
+  than 10 actions on the Connect flow: the rest belongs to your focus area.
 - Write everything under `results/<persona>/`. Nothing else.
 
-## What to check
-1. First launch and the Connect flow (Instance type, Instance URL, sign-in) until
-   the main screen. Is every step clear to someone who is not a developer?
+## Every run: the basics
+1. First launch, the Start screen and the Connect flow until the Overview. Is every step clear
+   to someone who is not a developer? Only the testers whose focus is Connect try a wrong URL
+   (`https://example.invalid`, once, BEFORE the real sign-in).
 2. The persona's goal (personas.json, `goal`).
-3. Documents: the list, scrolling, search, opening one Document, its details
-   and preview. Chat (Paperless-AI): ask a question about the Documents and
-   judge whether the answer and its sources are understandable.
-   Calendar: the upcoming dates and the Document each one comes from.
-4. Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
-   large text sizes, dark mode contrast. Untranslated or mixed-language labels.
-5. Error and empty states: a wrong URL in the Connect flow (try `https://example.invalid`
-   once BEFORE the real sign-in), empty search results, wrong input.
-5. Accessibility: when `screen.py` ends with an `accessibility check` line (controls with no
-   name, touch targets under 48 dp / 44 pt), look at those controls on the screenshot. Report
-   each kind once, with the screens where you saw it: minor, unless it stops a task.
+3. Your focus area below: go through EVERY item of it, then use what is left of the budget
+   on anything else in the feature map.
 
-## Out of scope (do not do)
-- Deleting Documents, emptying the trash, or changing anything in the server's settings.
-- Uploading or scanning Documents (the camera of the emulator shows nothing useful).
+## Focus area by persona (10 testers share the app this way)
+- anna: Start screen, Connect flow (wrong URL, empty fields, wrong password once, then the
+  real one), Overview (greeting, counters, Upcoming, Recent documents, Recent chats, See all),
+  the search field of the Overview and Recent searches (add, remove one, clear all).
+- malik: Archive Chat: the suggested prompts, a typed question, Stop answer while it is
+  arriving, Regenerate, Copy answer, Copy question, Share answer (cancel the share sheet),
+  the Sources (Show source, Open document), Jump to latest, New chat, Past chats, delete ONE
+  chat and Undo it. Chat filters if offered.
+- grace: Settings and the navigation menu: Appearance (System / Light / Dark, every accent
+  colour, then back to System), Connection info (Instance, version, role, Libraries), About
+  (version, licence, source code, Report an issue: cancel before anything is sent), App logs
+  (filter, Copy logs; do not Share or Clear them). Readability of every screen.
+- lucia: Documents list: grid and list view, every sort order, Filters (tags, correspondent,
+  document type, created and added date ranges), several filters at once, removing filter chips,
+  a filter that matches nothing, scrolling far down (does loading more work?), pull to refresh.
+  On the tablet: does the list and detail use the width?
+- kenji: Document detail: preview, Previous / Next page, Search in document (matches, next,
+  previous, clear, close), Details (correspondent, type, tags, custom fields, processing status,
+  Document text, Show more / less, Copy text), tapping a tag (Show Documents with this tag).
+  Leave the app (home button) and come back in the middle of each; slow network behaviour.
+- clara: Calendar: Upcoming and Past, every kind of entry (appointment, payment, deadline,
+  expiry), Today / Tomorrow labels, opening the Document of an entry and coming back,
+  Reminders (the switch and "Remind me": turn them on, allow or deny the notification
+  permission, change the lead days, then turn them off again). Overview Upcoming vs. Calendar:
+  do they agree?
+- jonas: Document Chat (Ask about this document, every suggested prompt), then odd inputs in
+  every text field you meet (search, chat, filters): emoji, 500 characters, only spaces,
+  umlauts and ß, right-to-left text, pasted line breaks. iPad: rotate if possible.
+- noah: Accounts: the Accounts screen, the active Account, Add account up to the first step
+  of the Connect flow, then Back without adding one. Calendar to Document on a big phone with
+  large text. Download and Open in another app of one Document (cancel any system dialog).
+- sven: Connect flow with the largest text size: every button reachable and readable, the
+  keyboard never hides the next step. Then Settings: the app lock switch (look only, see Out
+  of scope), every Settings row, and Print of one Document up to the system print dialog
+  (cancel it there).
+- yuki: Everything once, quickly, in the English fallback: navigation menu, Uploads screen
+  (open it, look, leave without choosing files), Trash (open, look at the entries, select one,
+  cancel the selection), Metadata (tags, correspondents, document types lists), Share of one
+  Document (cancel the share sheet). Check dates, numbers and plurals.
+
+## Feature map (what the app can do)
+- Overview: greeting, counters, Upcoming dates, Recent documents, Recent chats, search.
+- Documents: list / grid, sort, filters, search, Recent searches, Document detail with preview,
+  in-document search, Details, Document text, Download, Share, Print, Open in another app.
+- Chat: Archive Chat across all Documents, Document Chat for one, Sources, Past chats.
+- Calendar: dates found in Documents, Upcoming / Past, Reminders on this device.
+- Menu and Settings: Accounts, Uploads, Trash, Metadata, Appearance, app lock, App logs,
+  Connection, About, Sign out.
+
+## Check on every screen
+- Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
+  large text sizes, dark mode contrast. Untranslated or mixed-language labels.
+- Error and empty states: empty results, wrong input, slow answers, what Back does.
+- Accessibility: when `screen.py` ends with an `accessibility check` line (controls with no
+  name, touch targets under 48 dp / 44 pt), look at those controls on the screenshot. Report
+  each kind once, with the screens where you saw it: minor, unless it stops a task.
+
+## Out of scope (do not do: the test Instance holds real data)
+- Deleting, restoring or purging Documents; Delete all chats; emptying the Trash.
+- Editing a Document (title, tags, correspondent, type, dates, notes) or any metadata.
+- Uploading or scanning Documents, or choosing files in the Uploads screen.
+- Changing anything in the server's settings.
 - Turning on the app lock with a PIN or biometrics (it can lock you out of the app).
-- Signing out at the end: leave the Account signed in.
+- Sending anything outside the app: cancel every share sheet, mail or print dialog.
+- Signing out or removing the Account: leave it signed in.
 
 ## Final report
 Write both files with the Write tool (writing through the shell is blocked).
